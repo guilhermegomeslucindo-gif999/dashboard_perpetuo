@@ -59,6 +59,9 @@
 .lead b{color:var(--ink);font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .chip{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--ink2);border:1px solid var(--line2);border-radius:999px;padding:7px 12px;background:var(--soft)}
+.chip.ini{color:var(--ink);border-color:rgba(77,255,160,.35);background:var(--g-bg)}.claro .chip.ini{border-color:rgba(0,168,118,.35)}
+.chip.ini svg{width:14px;height:14px;color:var(--lime)}.claro .chip.ini svg{color:var(--emerald)}
+.chip.ini b{font-weight:800}
 .chip i{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
 .alert{margin-top:18px;padding:12px 16px;border-radius:14px;font-size:13.5px;border:1px solid var(--line2);background:var(--card);line-height:1.5}
 .alert.err{border-color:transparent;background:var(--r-bg)}.alert.err b{color:var(--r)}
@@ -108,6 +111,31 @@
 .kp .f{border-top:1px solid var(--line);margin-top:16px;padding-top:12px;font-size:13px;color:var(--mist);display:flex;flex-wrap:wrap;gap:4px 14px}
 .kp .f b{color:var(--ink);font-weight:700}
 .kp .f b.hl{color:var(--lime)}.claro .kp .f b.hl{color:var(--emerald)}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;overflow:hidden}
+@media(max-width:1000px){.flow{grid-template-columns:1fr}}
+.fs{padding:22px 20px 20px;position:relative;border-right:1px solid var(--line);min-width:0;display:flex;flex-direction:column}
+.fs:last-child{border-right:0}
+@media(max-width:1000px){.fs{border-right:0;border-bottom:1px solid var(--line)}.fs:last-child{border-bottom:0}}
+.fs .n{font:800 11px var(--display);letter-spacing:.16em;color:var(--muted)}
+.fs .fi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--mist);margin-top:12px}
+.fs .fi svg{width:20px;height:20px}
+.fs h3{margin:14px 0 0;font:700 15.5px/1.3 var(--display);letter-spacing:-.01em}
+.fs p{margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
+.fs .fv{margin-top:auto;padding-top:16px}
+.fs .fv b{display:block;font:800 30px var(--display);letter-spacing:-.03em}
+.fs .fv span{display:block;font-size:12px;color:var(--mist);margin-top:2px}
+.fs .fv i{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:2px}
+.fs.vira{background:linear-gradient(180deg,rgba(77,255,160,.12),transparent 75%)}
+.claro .fs.vira{background:linear-gradient(180deg,rgba(0,168,118,.1),transparent 75%)}
+.fs.vira .fi{background:var(--accent);color:var(--accent-ink)}
+.fs.vira .fv b{color:var(--lime)}.claro .fs.vira .fv b{color:var(--emerald)}
+.badge{position:absolute;right:14px;top:18px;font:800 10.5px var(--body);letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 9px;background:var(--accent);color:var(--accent-ink)}
+.fs .arr{position:absolute;right:-11px;top:50%;width:22px;height:22px;border-radius:50%;background:var(--card);border:1px solid var(--line2);display:grid;place-items:center;z-index:2;color:var(--mist);font-size:12px;transform:translateY(-50%)}
+@media(max-width:1000px){.fs .arr{right:auto;left:50%;top:auto;bottom:-11px;transform:translateX(-50%) rotate(90deg)}}
+.fs .tx{display:inline-block;font-size:11.5px;font-weight:700;color:var(--mist);background:var(--soft);border-radius:999px;padding:3px 9px;margin-top:8px}
+.fnote{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:16px 18px;font-size:13.5px;line-height:1.55;color:var(--ink2)}
+.fnote .ic2{flex:0 0 auto;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--y-bg);color:var(--y);font-weight:800}
+.fnote b{color:var(--ink)}
 .dl{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 8px;white-space:nowrap}
 .dl.bom{color:var(--g);background:var(--g-bg)}.dl.ruim{color:var(--r);background:var(--r-bg)}.dl.neu{color:var(--n);background:var(--n-bg)}
 .kpis.k4{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:1000px){.kpis.k4{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.kpis.k4{grid-template-columns:1fr}}
@@ -223,19 +251,25 @@ td .sub{display:block;font-size:12px;color:var(--muted);margin-top:2px;white-spa
     <span class="eyebrow">Painel ao vivo · Perpétuo</span>
     <h1 class="h1">Mentoria Marmorizou <span class="ac">Perpétuo</span></h1>
     <p class="lead" id="lead">Carregando os números…</p>
-    <div class="chips"><span class="chip"><i></i><span id="upd">Conectando ao Meta…</span></span><span class="chip" id="per">—</span><span class="chip" id="ant">—</span></div>
+    <div class="chips"><span class="chip ini" id="inicio" hidden></span><span class="chip"><i></i><span id="upd">Conectando ao Meta…</span></span><span class="chip" id="per">—</span><span class="chip" id="ant">—</span></div>
     <div class="alert err" id="err" hidden></div>
     <div class="alert" id="aviso" hidden></div>
   </header>
 
+  <section class="sec" aria-label="Funil da campanha">
+    <div class="sh"><div><span class="eyebrow">01 · O funil</span><h2>Como uma pessoa vira lead</h2><p>O anúncio leva para a página da mentoria. A pessoa preenche o formulário e, em seguida, clica em <b>“Agendar meu diagnóstico”</b>, que abre o Google Agenda para marcar a call. Só nesse clique ela passa a contar como lead.</p></div></div>
+    <div class="card flow" id="flow"></div>
+    <div class="card fnote"><span class="ic2">!</span><div>Quem preenche o formulário mas <b>não clica em “Agendar meu diagnóstico”</b> não conta como lead neste painel nem no Gerenciador. O horário marcado no Google Agenda é acompanhado pelo comercial.</div></div>
+  </section>
+
   <section class="sec" aria-label="Resultados dos anúncios">
-    <div class="sh"><div><span class="eyebrow">01 · Os números</span><h2>Como a mentoria está captando</h2><p>Os anúncios levam a pessoa para a página da mentoria, onde ela deixa o cadastro. Cada número mostra a variação em relação ao período anterior do mesmo tamanho.</p></div></div>
+    <div class="sh"><div><span class="eyebrow">02 · Os números</span><h2>Como a mentoria está captando</h2><p>Os anúncios levam a pessoa para a página da mentoria, onde ela deixa o cadastro. Cada número mostra a variação em relação ao período anterior do mesmo tamanho.</p></div></div>
     <div class="kpis" id="kpis"></div>
     <div class="paths" id="paths"></div>
   </section>
 
   <section class="sec" aria-label="Criativos">
-    <div class="sh"><div><span class="eyebrow">02 · Os criativos</span><h2 id="crh">Performance de cada criativo</h2><p>Clique na capa para assistir ao anúncio. O sinal compara o custo por lead de cada criativo com a média do mesmo caminho.</p></div>
+    <div class="sh"><div><span class="eyebrow">03 · Os criativos</span><h2 id="crh">Performance de cada criativo</h2><p>Clique na capa para assistir ao anúncio. O sinal compara o custo por lead de cada criativo com a média do mesmo caminho.</p></div>
       <div class="bar">
         <div class="seg" id="f-cam" role="group" aria-label="Caminho"></div>
         <div class="seg" id="f-pub" role="group" aria-label="Público"></div>
@@ -246,16 +280,16 @@ td .sub{display:block;font-size:12px;color:var(--muted);margin-top:2px;white-spa
   </section>
 
   <section class="sec" aria-label="Públicos">
-    <div class="sh"><div><span class="eyebrow">03 · Os públicos</span><h2>Para quem estamos anunciando</h2><p>Cada conjunto de anúncios: quanto recebeu, quantos leads trouxe e quanto custou cada um.</p></div></div>
+    <div class="sh"><div><span class="eyebrow">04 · Os públicos</span><h2>Para quem estamos anunciando</h2><p>Cada conjunto de anúncios: quanto recebeu, quantos leads trouxe e quanto custou cada um.</p></div></div>
     <div class="card"><div class="tw"><table id="tpub"></table></div></div>
   </section>
 
   <section class="sec" aria-label="Dia a dia">
-    <div class="sh"><div><span class="eyebrow">04 · Dia a dia</span><h2 id="dh">Leads por dia</h2><p>Passe o mouse sobre um dia para ver o detalhe. A linha tracejada é a média por dia do período anterior.</p></div><div class="seg" id="f-dia" role="group" aria-label="Métrica"></div></div>
+    <div class="sh"><div><span class="eyebrow">05 · Dia a dia</span><h2 id="dh">Leads por dia</h2><p>Passe o mouse sobre um dia para ver o detalhe. A linha tracejada é a média por dia do período anterior.</p></div><div class="seg" id="f-dia" role="group" aria-label="Métrica"></div></div>
     <div class="card chart" id="chart"></div>
   </section>
 
-  <p class="foot"><b>Fonte:</b> API de Marketing do Meta, conta PORTAL MARMORIZOU | CA 02 | CARTÃO, campanhas com “MENTORIA” no nome (novas campanhas com esse nome entram sozinhas). Os números são atualizados a cada 5 minutos (ou no botão Atualizar). <b>Lead</b> = cadastro na página da mentoria (ou conversa no WhatsApp, se houver campanha para lá). <b>Período anterior</b> = o mesmo número de dias logo antes do período escolhido. <b>Custo por lead</b> = investimento ÷ leads. <b>Sinais</b>: Escalar (custo ≥20% abaixo da média do caminho), Manter (perto da média), Otimizar (20–60% acima), Pausar (&gt;60% acima, ou gastou 1,5× o custo médio sem lead), Pouco dado (investimento ainda baixo). Painel QH4.</p>
+  <p class="foot"><b>Fonte:</b> API de Marketing do Meta, conta PORTAL MARMORIZOU | CA 02 | CARTÃO, campanhas com “MENTORIA” no nome (novas campanhas com esse nome entram sozinhas). Os números são atualizados a cada 5 minutos (ou no botão Atualizar). <b>Lead</b> = pessoa que preencheu o formulário e clicou em “Agendar meu diagnóstico” na página da mentoria (evento Lead do pixel). <b>Período anterior</b> = o mesmo número de dias logo antes do período escolhido. <b>Custo por lead</b> = investimento ÷ leads. <b>Sinais</b>: Escalar (custo ≥20% abaixo da média do caminho), Manter (perto da média), Otimizar (20–60% acima), Pausar (&gt;60% acima, ou gastou 1,5× o custo médio sem lead), Pouco dado (investimento ainda baixo). Painel QH4.</p>
 </div></div></div>
 
 <script>
@@ -342,6 +376,24 @@ td .sub{display:block;font-size:12px;color:var(--muted);margin-top:2px;white-spa
       .then(function () { S.carregando = false; render(); });
   }
   // ---------- render ----------
+  // data em que as campanhas entraram no ar (vem do Meta)
+  function inicioCampanhas() {
+    var box = $('#inicio'); box.replaceChildren();
+    var cs = (S.data ? S.data.campanhas : []).filter(function (c) { return c.inicio; });
+    if (!cs.length) { box.hidden = true; return; }
+    box.hidden = false;
+    box.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
+    var datas = cs.map(function (c) { return c.inicio; }).sort(), ini = datas[0];
+    var dias = Math.round((new Date(hoje() + 'T12:00:00') - new Date(ini + 'T12:00:00')) / 864e5);
+    var mesmas = datas[0] === datas[datas.length - 1];
+    var tx = el('span'); box.append(tx);
+    tx.append(document.createTextNode(cs.length > 1 && mesmas ? 'Campanhas no ar desde ' : 'Campanha no ar desde '), el('b', '', fdl(ini)));
+    if (cs.length > 1 && !mesmas) {
+      var partes = cs.slice().sort(function (a, b) { return a.inicio < b.inicio ? -1 : 1; }).map(function (c) { return (/WPP|WHATS/i.test(c.nome) ? 'WhatsApp' : /\bLP\b/i.test(c.nome) ? 'Site' : c.nome.replace(/\[QH4\]\s*/i, '')) + ' ' + fd(c.inicio); });
+      tx.append(document.createTextNode(' (' + partes.join(' · ') + ')'));
+    }
+    tx.append(document.createTextNode(' · ' + dias + (dias === 1 ? ' dia' : ' dias')));
+  }
   function render() {
     app.className = 'mz' + (S.modo === 'claro' ? ' claro' : '');
     document.body.style.background = getComputedStyle(app).backgroundColor;
@@ -356,7 +408,7 @@ td .sub{display:block;font-size:12px;color:var(--muted);margin-top:2px;white-spa
     $('#ant').textContent = S.data && S.data.periodo.anterior ? 'Comparado com: ' + fd(S.data.periodo.anterior.start) + ' a ' + fdl(S.data.periodo.anterior.end) : 'Comparado com o período anterior';
     if (S.data) { var g = new Date(S.data.gerado_em); $('#upd').textContent = 'Atualizado às ' + String(g.getHours()).padStart(2, '0') + ':' + String(g.getMinutes()).padStart(2, '0'); }
     else $('#upd').textContent = S.carregando ? 'Buscando no Meta…' : '—';
-    lead(); kpis(); criativos(); publicos(); diario();
+    inicioCampanhas(); lead(); funil(); kpis(); criativos(); publicos(); diario();
   }
 
   // totais do período anterior, somando o dia a dia (vem na mesma consulta)
@@ -400,7 +452,7 @@ td .sub{display:block;font-size:12px;color:var(--muted);margin-top:2px;white-spa
     var t = totais(), d = t.tudo, a = anterior() || {};
     var cpl = function (x) { return x && x.leads ? x.spend / x.leads : null; }, taxa = function (x) { return x && x.cliques ? x.leads / x.cliques : null; };
     [['din', 'Investido em anúncios', F.brl(d.spend), a.spend, d.spend, true, F.brl, null],
-      ['lead', 'Leads (cadastros)', F.int(d.leads), a.leads, d.leads, true, F.int, null],
+      ['lead', 'Leads (agendaram o diagnóstico)', F.int(d.leads), a.leads, d.leads, true, F.int, null],
       ['cpl', 'Custo por lead', F.brl(cpl(d)), cpl(a), cpl(d), false, F.brl, null],
       ['pag', 'Cliques que viram lead', F.pct(taxa(d)), taxa(a), taxa(d), true, F.pct, F.int(d.cliques) + ' cliques no link'],
     ].forEach(function (x) {
@@ -421,6 +473,34 @@ td .sub{display:block;font-size:12px;color:var(--muted);margin-top:2px;white-spa
       [['Investido', F.brl(dd.spend)], [cap(C.res[1]), F.int(dd.leads)], ['Custo por ' + C.res[0], F.brl(dd.leads ? dd.spend / dd.leads : null)], ['CTR', F.pct(dd.imp ? dd.cliques / dd.imp : null)]]
         .forEach(function (y) { var z = el('div'); z.append(el('span', '', y[0]), el('b', '', y[1])); g.append(z); });
       p.append(g); ps.append(p);
+    });
+  }
+  var FICON = {
+    ad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M10 9l5 2.5-5 2.5z"/></svg>',
+    clique: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3l2 13 3-5 5 4M4 4l3 3M3 10h3M10 2v3"/></svg>',
+    form: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>',
+    btn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="8" width="18" height="8" rx="4"/><path d="M14 12h3M15.5 10.5 17 12l-1.5 1.5"/></svg>',
+    agenda: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>',
+  };
+  function funil() {
+    var box = $('#flow'); box.replaceChildren();
+    if (!S.data) { var s = el('div', 'skel'); s.style.height = '260px'; s.style.gridColumn = '1/-1'; box.append(s); return; }
+    var t = totais().lp, alc = S.data.anuncios.filter(function (a) { return caminho(a) === 'lp'; }).reduce(function (s, a) { return s + (a.m.reach || 0); }, 0);
+    var passos = [
+      ['ad', 'Vê o anúncio', 'No Facebook ou Instagram.', F.int(t.imp), 'vezes exibido', alc ? F.int(alc) + ' pessoas alcançadas' : ''],
+      ['clique', 'Clica e vai para a página', 'Chega à página da mentoria.', F.int(t.cliques), 'cliques no link', t.imp ? 'CTR ' + F.pct(t.cliques / t.imp) : ''],
+      ['form', 'Preenche o formulário', 'Deixa os dados no formulário da página.', '—', 'não medido separadamente', 'o pixel só registra o passo seguinte'],
+      ['btn', 'Clica em “Agendar meu diagnóstico”', 'Logo depois de enviar o formulário.', F.int(t.leads), t.leads === 1 ? 'lead' : 'leads', t.cliques ? F.pct(t.leads / t.cliques) + ' dos cliques' : ''],
+      ['agenda', 'Agenda a call no Google Agenda', 'Escolhe o horário do diagnóstico.', '', 'acompanhado pelo comercial', ''],
+    ];
+    passos.forEach(function (p, i) {
+      var st = el('div', 'fs' + (i === 3 ? ' vira' : '')), ic = el('span', 'fi'); ic.innerHTML = FICON[p[0]];
+      st.append(el('span', 'n', 'PASSO ' + (i + 1)), ic, el('h3', '', p[1]), el('p', '', p[2]));
+      if (i === 3) st.append(el('span', 'badge', 'Aqui vira lead'));
+      var fv = el('div', 'fv'); if (p[3]) fv.append(el('b', '', p[3])); fv.append(el('span', '', p[4])); if (p[5]) fv.append(el('span', 'tx', p[5]));
+      st.append(fv);
+      if (i < passos.length - 1) st.append(el('span', 'arr', '›'));
+      box.append(st);
     });
   }
   var cap = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
